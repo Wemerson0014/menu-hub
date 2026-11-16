@@ -1,23 +1,12 @@
 import { useEffect, useState } from "react";
 import "./MenuSection.css";
-import { products as localProducts } from "../../data/products";
-import type { Product } from "../../data/products";
-import { supabase } from "../../utils/supabase";
 import MenuCard from "../MenuCard/MenuCard";
+import type { Product } from "../../data/products";
+import { getProducts } from "../../services/productService";
 
 interface MenuSectionProps {
   searchTerm: string;
   limit?: number;
-}
-
-interface DatabaseProduct {
-  id: number;
-  name: string;
-  description: string;
-  price: number;
-  image_url: string | null;
-  is_available: boolean;
-  category: string;
 }
 
 function MenuSection({ searchTerm, limit }: MenuSectionProps) {
@@ -28,38 +17,7 @@ function MenuSection({ searchTerm, limit }: MenuSectionProps) {
   useEffect(() => {
     async function fetchProducts() {
       try {
-        const { data, error: queryError } = await supabase
-          .from("products")
-          .select(
-            "id, name, description, price, image_url, is_available, category",
-          )
-          .eq("is_available", true)
-          .order("id");
-
-        if (queryError) {
-          throw queryError;
-        }
-
-        const databaseProducts = (data ?? []) as DatabaseProduct[];
-
-        const formattedProducts: Product[] = databaseProducts.map((product) => {
-          const localProduct = localProducts.find(
-            (item) =>
-              item.name === product.name ||
-              (item.name === "Costelinha" &&
-                product.name === "Costelinha de porco"),
-          );
-
-          return {
-            id: product.id,
-            name: product.name,
-            description: product.description,
-            price: Number(product.price),
-            image: product.image_url ?? localProduct?.image ?? "",
-            category: product.category,
-          };
-        });
-
+        const formattedProducts = await getProducts();
         setProducts(formattedProducts);
       } catch (err) {
         console.error("Erro ao carregar produtos:", err);
