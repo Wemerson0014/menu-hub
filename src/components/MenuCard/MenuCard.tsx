@@ -19,7 +19,9 @@ function MenuCard({ product }: MenuCardProps) {
           currency: "BRL",
         })}
       </p>
-      <button onClick={() => addItem(product)}>Adicionar ao carrinho</button>
+      <button className="add-to-cart-button" onClick={() => addItem(product)}>
+        Adicionar ao carrinho
+      </button>
     </article>
   );
 }
