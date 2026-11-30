@@ -1,6 +1,6 @@
 import "./MenuCard.css";
 import type { Product } from "../../data/products";
-import { useCart } from "../../contexts/CartContext";
+import { useCart } from "../../contexts/useCart";
 
 interface MenuCardProps {
   product: Product;

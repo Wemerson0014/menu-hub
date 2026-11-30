@@ -3,7 +3,7 @@ import Menu from "./pages/Menu";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import MainLayout from "./layouts/MainLayout/MainLayout";
-import CartProvider from "./contexts/CartContext";
+import CartProvider from "./contexts/CartProvider";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 function App() {
