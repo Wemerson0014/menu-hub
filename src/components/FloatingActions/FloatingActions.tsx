@@ -1,9 +1,14 @@
 import { useEffect, useState } from "react";
 import { FaWhatsapp, FaArrowUp } from "react-icons/fa";
 import { whatsappUrl } from "../../constants/contact";
+import { FiShoppingBag } from "react-icons/fi";
 import "./FloatingActions.css";
+interface FloatingActionsProps {
+  cartItemCount: number;
+  onOpenCart: () => void;
+}
 
-function FloatingActions() {
+function FloatingActions({ cartItemCount, onOpenCart }: FloatingActionsProps) {
   const [showBackToTop, setShowBackToTop] = useState(false);
 
   useEffect(() => {
@@ -20,6 +25,16 @@ function FloatingActions() {
 
   return (
     <>
+      {cartItemCount > 0 && (
+        <button
+          className="cart-floating-button"
+          onClick={onOpenCart}
+          aria-label={`Abrir carrinho com ${cartItemCount} itens`}
+        >
+          <FiShoppingBag />
+          <span className="cart-floating-count">{cartItemCount}</span>
+        </button>
+      )}
       <a
         className="whatsapp-button"
         href={whatsappUrl}

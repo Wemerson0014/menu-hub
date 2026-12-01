@@ -60,3 +60,35 @@
   background-color: var(--secondary-color);
   transform: translateY(-3px);
 }
+
+.cart-floating-button {
+  position: fixed;
+  right: 30px;
+  bottom: 180px;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 20%);
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.cart-floating-button:hover {
+  background-color: var(--secondary-color);
+  transform: translateY(-3px);
+}
+
+.cart-floating-count {
+  font-size: 12px;
+  font-weight: 700;
+}

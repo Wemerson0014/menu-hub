@@ -3,9 +3,19 @@ import { Outlet } from "react-router-dom";
 import { useState, useEffect } from "react";
 import FloatingActions from "../../components/FloatingActions/FloatingActions";
 import Footer from "../../components/Footer/Footer";
+import { useCart } from "../../contexts/useCart";
+import Cart from "../../components/Cart/Cart";
 
 function MainLayout() {
   const [searchTerm, setSearchTerm] = useState("");
+
+  const { items } = useCart();
+
+  const [isCartOpen, setIsCartOpen] = useState(false);
+
+  const cartItemCount = items.reduce((total, item) => {
+    return total + item.quantity;
+  }, 0);
 
   useEffect(() => {
     if (searchTerm) {
@@ -29,12 +39,16 @@ function MainLayout() {
 
   return (
     <>
+      <Cart isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
       <Header searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
       <main>
         <Outlet context={searchTerm} />
       </main>
       <Footer />
-      <FloatingActions />
+      <FloatingActions
+        cartItemCount={cartItemCount}
+        onOpenCart={() => setIsCartOpen(true)}
+      />
     </>
   );
 }
