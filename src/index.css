@@ -1,4 +1,12 @@
+/* ==============================
+   GOOGLE FONTS
+============================== */
+
 @import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap");
+
+/* ==============================
+   GLOBAL VARIABLES
+============================== */
 
 :root {
   --primary-color: #6b2f1a;
@@ -14,9 +22,17 @@
   --font-body: "Open Sans", sans-serif;
 }
 
+/* ==============================
+   GLOBAL RESET
+============================== */
+
 * {
   box-sizing: border-box;
 }
+
+/* ==============================
+   GLOBAL STRUCTURE
+============================== */
 
 body {
   margin: 0;

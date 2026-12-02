@@ -1,12 +1,20 @@
+/* ==============================
+   HERO SECTION
+============================== */
+
 .hero {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 40px;
   padding: 80px 40px;
   background-color: var(--background-color);
   color: var(--text-color);
-  gap: 40px;
 }
+
+/* ==============================
+   HERO CONTENT
+============================== */
 
 .hero-content {
   flex: 1;
@@ -27,6 +35,10 @@
   line-height: 1.6;
 }
 
+/* ==============================
+   HERO BUTTON
+============================== */
+
 .hero-button {
   margin-top: 24px;
   padding: 14px 24px;
@@ -41,22 +53,31 @@
   background-color: var(--secondary-hover-color);
 }
 
+/* ==============================
+   HERO IMAGE
+============================== */
+
 .hero-image {
   display: flex;
 }
 
 .hero-image img {
   width: 100%;
-  border-radius: 8px;
   max-width: 600px;
   height: 350px;
+  border-radius: 8px;
   object-fit: cover;
 }
+
+/* ==============================
+   RESPONSIVE - MOBILE
+============================== */
 
 @media (max-width: 768px) {
   .hero {
     flex-direction: column;
   }
+
   .hero-image img {
     height: 250px;
   }

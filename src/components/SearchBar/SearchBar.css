@@ -1,7 +1,11 @@
+/* SEARCH BAR */
+
 .search-bar {
   display: flex;
   gap: 10px;
 }
+
+/* SEARCH INPUT */
 
 .search-bar input {
   width: 200px;
@@ -15,6 +19,8 @@
   border-color: #ffa500;
   box-shadow: 0 0 5px rgba(255, 165, 0, 0.4);
 }
+
+/* SEARCH BUTTON */
 
 .search-bar button {
   background-color: #ffa500;

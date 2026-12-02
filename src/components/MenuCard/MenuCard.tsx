@@ -12,8 +12,8 @@ function MenuCard({ product }: MenuCardProps) {
     <article className={`menu-card ${product.category.toLowerCase()}`}>
       {product.image && <img src={product.image} alt={product.name} />}
       <h3>{product.name}</h3>
-      <p>{product.description}</p>
-      <p>
+      <p className="product-description">{product.description}</p>
+      <p className="product-price">
         {product.price.toLocaleString("pt-BR", {
           style: "currency",
           currency: "BRL",

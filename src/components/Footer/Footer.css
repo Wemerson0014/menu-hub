@@ -1,9 +1,13 @@
+/* FOOTER */
+
 .footer {
   background-color: #6b2f1a;
   color: #fff8ed;
   padding: 35px 20px;
   text-align: center;
 }
+
+/* FOOTER CONTENT */
 
 .footer-content {
   max-width: 1200px;
@@ -13,6 +17,8 @@
   align-items: center;
   gap: 12px;
 }
+
+/* FOOTER TYPOGRAPHY */
 
 .footer-content h2 {
   font-family: "Poppins", sans-serif;
@@ -36,6 +42,8 @@
   opacity: 0.7;
   margin-top: 5px;
 }
+
+/* FOOTER DEVELOPER LINK */
 
 .footer-content small a {
   color: #e6a23c;

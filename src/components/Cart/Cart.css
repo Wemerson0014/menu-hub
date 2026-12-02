@@ -1,3 +1,5 @@
+/* CART CONTAINER */
+
 .carrinho-container {
   width: 100%;
   max-width: 600px;
@@ -8,6 +10,8 @@
 .carrinho-container h2 {
   margin-bottom: 20px;
 }
+
+/* CART ITEMS */
 
 .cart-item {
   display: flex;
@@ -23,6 +27,20 @@
 .cart-item p {
   margin: 0;
 }
+
+.cart-item .product-price {
+  color: #6b2f1a;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.product-quantity {
+  color: #6b2f1a;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* QUANTITY CONTROLS */
 
 .quantity-controls {
   display: flex;
@@ -64,6 +82,8 @@
   background-color: #512313;
 }
 
+/* REMOVE PRODUCT BUTTON */
+
 .remove-produto {
   background-color: transparent;
   color: #6b2f1a;
@@ -77,6 +97,8 @@
   background-color: #6b2f1a;
   color: #fff;
 }
+
+/* CART TOTAL */
 
 .cart-total {
   display: flex;
@@ -96,17 +118,7 @@
   font-weight: 700;
 }
 
-.product-price {
-  color: #6b2f1a;
-  font-size: 16px;
-  font-weight: 600;
-}
-
-.product-quantity {
-  color: #6b2f1a;
-  font-size: 14px;
-  font-weight: 600;
-}
+/* CART DRAWER */
 
 .cart-overlay {
   position: fixed;
@@ -136,6 +148,8 @@
   font-size: 30px;
   cursor: pointer;
 }
+
+/* CHECKOUT BUTTON */
 
 .checkout-button {
   width: 100%;

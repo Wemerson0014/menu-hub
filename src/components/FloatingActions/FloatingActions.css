@@ -1,3 +1,5 @@
+/* WHATSAPP BUTTON */
+
 .whatsapp-button {
   position: fixed;
   bottom: 30px;
@@ -26,14 +28,16 @@
   padding: 0 20px;
 }
 
-.whatsapp-button:hover span {
-  display: inline;
-}
-
 .whatsapp-button span {
   display: none;
   font-size: 16px;
 }
+
+.whatsapp-button:hover span {
+  display: inline;
+}
+
+/* BACK TO TOP BUTTON */
 
 .back-to-top-button {
   position: fixed;
@@ -60,6 +64,8 @@
   background-color: var(--secondary-color);
   transform: translateY(-3px);
 }
+
+/* CART FLOATING BUTTON */
 
 .cart-floating-button {
   position: fixed;

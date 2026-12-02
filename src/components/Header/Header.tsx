@@ -1,7 +1,7 @@
 import SearchBar from "../SearchBar/SearchBar";
 import "./Header.css";
 import { NavLink } from "react-router-dom";
-import Logo from "../../assets/logo.png";
+import Logo from "../../assets/logo.webp";
 
 interface HeaderProps {
   searchTerm: string;
