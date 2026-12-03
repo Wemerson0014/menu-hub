@@ -1,6 +1,8 @@
 import "./Cart.css";
 import { useCart } from "../../contexts/useCart";
 import { FaWhatsapp } from "react-icons/fa";
+import { whatsappUrl } from "../../constants/contact";
+import formatOrderMessage from "../../utils/formatOrderMessage";
 
 interface CartProps {
   isOpen: boolean;
@@ -12,6 +14,15 @@ function Cart({ isOpen, onClose }: CartProps) {
   const total = items.reduce((acumulador, item) => {
     return acumulador + item.product.price * item.quantity;
   }, 0);
+  const handleCheckout = () => {
+    const message = formatOrderMessage(items, total);
+
+    window.open(
+      `${whatsappUrl}?text=${encodeURIComponent(message)}`,
+      "_blank",
+      "noopener,noreferrer",
+    );
+  };
 
   if (!isOpen) {
     return null;
@@ -101,7 +112,11 @@ function Cart({ isOpen, onClose }: CartProps) {
                   </strong>
                 </div>
 
-                <button type="button" className="checkout-button" disabled>
+                <button
+                  type="button"
+                  className="checkout-button"
+                  onClick={handleCheckout}
+                >
                   <FaWhatsapp size={24} />
                   Finalizar pedido pelo WhatsApp
                 </button>
