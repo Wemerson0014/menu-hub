@@ -26,6 +26,7 @@ function CartProvider({ children }: CartProviderProps) {
       const parsedCart: unknown = JSON.parse(storedCart);
 
       if (!isValidStoredCart(parsedCart)) {
+        localStorage.removeItem(CART_STORAGE_KEY);
         return [];
       }
 
@@ -39,6 +40,13 @@ function CartProvider({ children }: CartProviderProps) {
       return parsedCart.items;
     } catch (error) {
       console.error("Erro ao recuperar o carrinho:", error);
+
+      try {
+        localStorage.removeItem(CART_STORAGE_KEY);
+      } catch (removeError) {
+        console.error("Erro ao remover o carrinho:", removeError);
+      }
+
       return [];
     }
   });
@@ -50,7 +58,7 @@ function CartProvider({ children }: CartProviderProps) {
         return;
       }
       const cartToStore: StoredCart = {
-        items: items,
+        items,
         updatedAt: Date.now(),
       };
       localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartToStore));
