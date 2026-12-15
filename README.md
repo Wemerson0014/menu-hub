@@ -8,7 +8,7 @@ O projeto foi desenvolvido com foco em uma experiência simples, intuitiva e res
 
 > Projeto desenvolvido por Wemerson Fernandes em formato de pair programming, com orientação do ChatGPT durante o processo de aprendizagem e implementação.
 
-## ✨ Funcionalidades
+## ✨ Funcionalidades — v1.1
 
 - Apresentação da marca e dos produtos.
 - Cardápio organizado por categorias.
@@ -16,7 +16,12 @@ O projeto foi desenvolvido com foco em uma experiência simples, intuitiva e res
 - Busca de produtos no cardápio.
 - Carregamento de produtos a partir do Supabase.
 - Armazenamento e exibição de imagens pelo Supabase Storage.
-- Atalho para contato e pedidos pelo WhatsApp.
+- Carrinho de compras com painel lateral.
+- Adição, remoção e alteração de quantidades dos produtos.
+- Cálculo automático de subtotais e total do pedido.
+- Persistência do carrinho no navegador utilizando localStorage.
+- Geração de mensagem organizada com os detalhes do pedido para envio pelo WhatsApp.
+- Atalho para contato pelo WhatsApp.
 - Layout responsivo para diferentes tamanhos de tela.
 - Navegação entre as páginas do site.
 
@@ -42,19 +47,19 @@ O objetivo não foi apenas construir um site, mas aprender na prática como tran
 
 ## 🚀 Próximas evoluções
 
-As funcionalidades abaixo fazem parte do planejamento para versões futuras e ainda não estão disponíveis na versão inicial:
+As funcionalidades abaixo fazem parte do planejamento para versões futuras e ainda não estão disponíveis:
 
 - **Painel administrativo:** permitir que a proprietária cadastre, edite e gerencie produtos, preços, descrições e imagens.
-- **Carrinho de compras:** permitir que o cliente selecione vários produtos, informe quantidades e unidades e visualize o resumo do pedido.
-- **Pedido organizado pelo WhatsApp:** gerar uma mensagem com os itens selecionados e o total do pedido para facilitar o atendimento.
+- **Melhorias contínuas:** aprimoramentos de interface, experiência do usuário e funcionalidades conforme as necessidades do negócio.
 
-## 📂 Estrutura do projeto
+## 📁 Estrutura do projeto
 
 ```text
 src/
 ├── assets/
 ├── components/
 │   ├── AboutSection/
+│   ├── Cart/
 │   ├── FloatingActions/
 │   ├── Footer/
 │   ├── Header/
@@ -63,17 +68,23 @@ src/
 │   ├── MenuSection/
 │   └── SearchBar/
 ├── constants/
+├── contexts/
 ├── data/
 ├── layouts/
+│   └── MainLayout/
 ├── pages/
+├── services/
 ├── utils/
 ├── App.tsx
+├── index.css
 └── main.tsx
 ```
 
 ## 💻 Executando o projeto
 
 Para executar localmente, é necessário configurar um projeto próprio no Supabase, com as variáveis de ambiente e a estrutura de banco de dados e armazenamento utilizadas pela aplicação.
+
+Clone o repositório e instale as dependências:
 
 ```bash
 git clone https://github.com/Wemerson0014/menu-hub.git
@@ -100,14 +111,18 @@ Para gerar a versão de produção:
 npm run build
 ```
 
+## 🌐 Aplicação publicada
+
+[Assados da Debora — Cardápio Digital](https://assados-da-debora.vercel.app/)
+
 ## 👨‍💻 Desenvolvedor
 
 **Wemerson Fernandes**
 
 [LinkedIn](https://www.linkedin.com/in/wemersonfernandes/)
 
-Projeto desenvolvido como parte da minha jornada de aprendizado em desenvolvimento web, aplicando conhecimentos de React, TypeScript, integração com banco de dados e construção de interfaces responsivas.
+Projeto desenvolvido como parte da minha jornada de aprendizado em desenvolvimento web, aplicando conhecimentos de React, TypeScript, integração com banco de dados, gerenciamento de estado e construção de interfaces responsivas.
 
 ---
 
-**Assados da Debora — Projeto de desenvolvimento web.**
+**Assados da Debora — Projeto de desenvolvimento web | v1.1**
