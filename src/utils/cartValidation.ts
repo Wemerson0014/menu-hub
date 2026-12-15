@@ -8,8 +8,8 @@ function isFiniteNumber(value: unknown): value is number {
   return typeof value === "number" && Number.isFinite(value);
 }
 
-function isString(value: unknown): value is string {
-  return typeof value === "string";
+function isNonEmptyString(value: unknown): value is string {
+  return typeof value === "string" && value.trim().length > 0;
 }
 
 function isValidCartItem(item: unknown): item is CartItem {
@@ -33,19 +33,19 @@ function isValidCartItem(item: unknown): item is CartItem {
     return false;
   }
 
-  if (!isString(item.product.name)) {
+  if (!isNonEmptyString(item.product.name)) {
     return false;
   }
 
-  if (!isString(item.product.description)) {
+  if (!isNonEmptyString(item.product.description)) {
     return false;
   }
 
-  if (!isString(item.product.image)) {
+  if (!isNonEmptyString(item.product.image)) {
     return false;
   }
 
-  if (!isString(item.product.category)) {
+  if (!isNonEmptyString(item.product.category)) {
     return false;
   }
 
@@ -77,6 +77,14 @@ export function isValidStoredCart(cart: unknown): cart is {
   }
 
   if (!isFiniteNumber(cart.updatedAt)) {
+    return false;
+  }
+
+  if (cart.updatedAt <= 0) {
+    return false;
+  }
+
+  if (cart.updatedAt > Date.now()) {
     return false;
   }
 
